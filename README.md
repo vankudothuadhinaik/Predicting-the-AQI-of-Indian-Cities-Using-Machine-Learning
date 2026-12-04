@@ -41,6 +41,15 @@ The evaluator also writes per-series held-out row counts, MAE, RMSE, and test da
 
 It reports MAE and RMSE for both methods, the winning baseline by each metric, and the shared evaluation coverage in `baseline_comparison.json`. The held-out targets are not used to fit either baseline.
 
+![Chronological one-step-ahead AQI baseline comparison](docs/baseline-comparison.svg)
+
+| Baseline | MAE ↓ | RMSE ↓ |
+|---|---:|---:|
+| Previous observation | 28.54 | 43.42 |
+| Training-partition mean | 82.66 | 101.19 |
+
+Both methods use the same 20% chronological per-series holdout: 5,088 rows across 40 series from 2022-06-16 to 2022-12-03. Lower values indicate smaller errors. The checked-in evaluator produced these results; CI publishes the full-precision JSON and per-series details.
+
 ## Historical notebook metrics (not independently validated)
 
 | Model | Historical MAE noted in the project |
@@ -93,7 +102,7 @@ python evaluate_baseline.py --data dataset/train.csv --output baseline_metrics.j
 python compare_baselines.py --data dataset/train.csv --output baseline_comparison.json
 ```
 
-The JSON files contain aggregate metrics and evaluation coverage; the persistence evaluator additionally includes per-series metrics. GitHub Actions uploads both files as a commit-specific artifact retained for 30 days. See the [CI run history](https://github.com/vankudothuadhinaik/Predicting-the-AQI-of-Indian-Cities-Using-Machine-Learning/actions) to inspect a run and download its results.
+The JSON files contain aggregate metrics and evaluation coverage; the persistence evaluator additionally includes per-series metrics. GitHub Actions uploads both files as a commit-specific artifact retained for 30 days. See the [passing artifact-validation run for the current default-branch commit](https://github.com/vankudothuadhinaik/Predicting-the-AQI-of-Indian-Cities-Using-Machine-Learning/actions/runs/41742264388) to inspect a run and download its results.
 
 To explore the notebooks, open them in Jupyter Notebook or JupyterLab and install the packages imported by the notebook you intend to run.
 
