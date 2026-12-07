@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img" aria-labelledby="title desc">
+  <title id="title">Chronological AQI baseline comparison</title>
+  <desc id="desc">On 5,088 one-step-ahead held-out rows across 40 series, the previous-observation baseline has lower MAE and RMSE than the training-mean baseline.</desc>
+  <defs><style>.bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.t{font:700 22px system-ui;fill:#0f172a}.h{font:600 16px system-ui;fill:#0f172a}.s{font:14px system-ui;fill:#475569}.prev{fill:#2563eb}.mean{fill:#f59e0b}.axis{stroke:#cbd5e1;stroke-width:1}</style></defs>
+  <rect class="bg" width="1200" height="450" rx="24"/>
+  <text class="t" x="42" y="48">AQI forecasting · reproducible chronological baselines</text>
+  <text class="s" x="42" y="76">One-step-ahead holdout · 5,088 rows · 40 series · 2022-06-16 to 2022-12-03 · lower is better</text>
+  <rect class="panel" x="42" y="112" width="540" height="276" rx="16"/><rect class="panel" x="618" y="112" width="540" height="276" rx="16"/>
+  <text class="h" x="68" y="150">MAE</text><text class="h" x="644" y="150">RMSE</text>
+  <line class="axis" x1="190" y1="190" x2="530" y2="190"/><line class="axis" x1="766" y1="190" x2="1106" y2="190"/>
+  <text class="s" x="68" y="226">Previous observation</text><rect class="prev" x="190" y="204" width="117" height="30" rx="7"/><text class="h" x="320" y="226">28.54</text>
+  <text class="s" x="68" y="286">Training mean</text><rect class="mean" x="190" y="264" width="339" height="30" rx="7"/><text class="h" x="320" y="326">82.66</text>
+  <text class="s" x="644" y="226">Previous observation</text><rect class="prev" x="766" y="204" width="146" height="30" rx="7"/><text class="h" x="925" y="226">43.42</text>
+  <text class="s" x="644" y="286">Training mean</text><rect class="mean" x="766" y="264" width="340" height="30" rx="7"/><text class="h" x="925" y="326">101.19</text>
+  <text class="s" x="68" y="364">Result: previous observation is the stronger of these two simple baselines.</text>
+  <text class="s" x="644" y="364">These metrics are not a multi-step forecast or a production-quality claim.</text>
+</svg>
