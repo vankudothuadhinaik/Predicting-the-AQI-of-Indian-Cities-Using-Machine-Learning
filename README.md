@@ -1,6 +1,6 @@
-# Indian City AQI Prediction
+# India AQI Forecasting
 
-[![Artifact validation](https://github.com/vankudothuadhinaik/Predicting-the-AQI-of-Indian-Cities-Using-Machine-Learning/actions/workflows/validate-artifacts.yml/badge.svg)](https://github.com/vankudothuadhinaik/Predicting-the-AQI-of-Indian-Cities-Using-Machine-Learning/actions/workflows/validate-artifacts.yml)
+[![Artifact validation](https://github.com/vankudothuadhinaik/india-aqi-forecasting/actions/workflows/validate-artifacts.yml/badge.svg)](https://github.com/vankudothuadhinaik/india-aqi-forecasting/actions/workflows/validate-artifacts.yml)
 
 A time-series forecasting and evaluation project exploring air-quality trends across Indian city/station series. The repository combines exploratory notebooks with reproducible chronological baselines to establish a transparent reference for future model comparisons.
 
@@ -108,7 +108,7 @@ python evaluate_baseline.py --data dataset/train.csv --output baseline_metrics.j
 python compare_baselines.py --data dataset/train.csv --output baseline_comparison.json
 ```
 
-The JSON files contain aggregate metrics and evaluation coverage; the persistence evaluator additionally includes per-series metrics. GitHub Actions uploads both files as a commit-specific artifact retained for 30 days. See the [passing artifact-validation run for the current default-branch commit](https://github.com/vankudothuadhinaik/Predicting-the-AQI-of-Indian-Cities-Using-Machine-Learning/actions/runs/48364116312) to inspect a run and download its results.
+The JSON files contain aggregate metrics and evaluation coverage; the persistence evaluator additionally includes per-series metrics. GitHub Actions uploads both files as a commit-specific artifact retained for 30 days. See the [passing artifact-validation run for the current default-branch commit](https://github.com/vankudothuadhinaik/india-aqi-forecasting/actions/runs/48364116312) to inspect a run and download its results.
 
 To explore the notebooks, open them in Jupyter Notebook or JupyterLab and install the packages imported by the notebook you intend to run.
 
