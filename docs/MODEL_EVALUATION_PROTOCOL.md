@@ -6,13 +6,13 @@ The checked-in CI baseline is a previous-observation persistence baseline using 
 
 1. Define the series key, target column, target units, forecast horizon, and evaluation dates before training.
 2. Validate CSV shape and dates before model evaluation: reject duplicate headers, surplus row fields, malformed quoting, invalid calendar dates, and non-finite targets with source-line diagnostics.
-2. Sort each series by parsed timestamp and split chronologically. Never randomly split time-series rows.
-3. Fit transformations, imputers, feature selection, and hyperparameters using training data only.
-4. For a multi-step forecast, do not use actual future AQI values from inside the holdout to construct later predictions unless the experiment is explicitly a rolling one-step-ahead evaluation.
-5. Compare every candidate on the same series and exact test timestamps as the persistence baseline.
-6. Report MAE and RMSE, number of evaluated rows and series, test date range, missing-value policy, and forecast horizon.
-7. Record package versions, random seeds, source-data checksum, and the commit SHA used to generate results.
-8. Keep the untouched holdout separate from model selection; use a validation window for tuning.
+3. Sort each series by parsed timestamp and split chronologically. Never randomly split time-series rows.
+4. Fit transformations, imputers, feature selection, and hyperparameters using training data only.
+5. For a multi-step forecast, do not use actual future AQI values from inside the holdout to construct later predictions unless the experiment is explicitly a rolling one-step-ahead evaluation.
+6. Compare every candidate on the same series and exact test timestamps as the persistence baseline.
+7. Report MAE and RMSE, number of evaluated rows and series, test date range, missing-value policy, and forecast horizon.
+8. Record package versions, random seeds, source-data checksum, and the commit SHA used to generate results.
+9. Keep the untouched holdout separate from model selection; use a validation window for tuning.
 
 ## Data provenance
 
