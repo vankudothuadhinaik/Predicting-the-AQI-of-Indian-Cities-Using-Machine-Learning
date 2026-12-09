@@ -18,6 +18,12 @@ A time-series forecasting and evaluation project exploring air-quality trends ac
 | Automation | GitHub Actions runs tests, evaluates baselines, validates notebooks/data, and publishes JSON artifacts |
 | Deployment | No production service is provided |
 
+## Data source and reuse
+
+The checked-in CSV schema and station identifiers match the training data described in H2O.ai's [AI for Good AQI forecasting hackathon write-up](https://h2o.ai/blog/2023/h2o-olympics-hackathon-winners-announcement/): daily pollutant averages and AQI for 40 Indian monitoring stations, collected over about two years. The hackathon task forecast AQI 28 days ahead. This repository's reproducible baselines are a separate one-step-ahead evaluation and should not be read as reproducing the original challenge score.
+
+The public H2O write-up does not specify a dataset license or redistribution terms, and this repository has no top-level `LICENSE` file. The CSV files are retained as competition-provided inputs; this repository does not claim to grant rights to reuse or redistribute them. Check the original H2O competition terms before reusing the data. Values and AQI calculations are treated as supplied; this project does not independently validate measurement provenance or recalculate AQI.
+
 ## Results: reproducible persistence baseline
 
 The standard-library evaluator parses each `ID_Date` series, sorts observations chronologically, and predicts each held-out AQI value using the immediately preceding observed value from the same series.
@@ -64,8 +70,8 @@ The older values are retained as historical notes only. Their original evaluatio
 
 | Path | Purpose |
 |---|---|
-| `dataset/train.csv` | Training data used by the baseline evaluators |
-| `dataset/sample_submission.csv` | Submission-format example |
+| `dataset/train.csv` | H2O hackathon training data used by the baseline evaluators; source and reuse notes above |
+| `dataset/sample_submission.csv` | H2O hackathon submission-format example |
 | `Notebooks/Data Analysis-EDA.ipynb` | Exploratory data analysis |
 | `Notebooks/ARIMA .ipynb` | ARIMA-family forecasting experiments |
 | `H2o_models/` | Supporting model artifacts |
@@ -130,7 +136,7 @@ The notebooks are exploratory artifacts; they are not yet a single, fully reprod
 
 ## Roadmap
 
-- [ ] Document the dataset source, license, target units, and series semantics.
+- [ ] Confirm and document the dataset reuse terms; identify AQI target units/calculation and series semantics from the competition materials.
 - [ ] Pin notebook dependencies and add a repeatable training/evaluation entry point.
 - [ ] Re-run ARIMA, SARIMAX, and Prophet on the same chronological holdout.
 - [ ] Add a clear multi-step forecast horizon and compare it separately from one-step-ahead baselines.
@@ -140,7 +146,7 @@ The notebooks are exploratory artifacts; they are not yet a single, fully reprod
 ## Limitations
 
 - Historical model metrics have not been independently reproduced.
-- Dataset provenance and licensing need to be documented clearly.
+- The source is attributed, but the public announcement does not specify dataset reuse terms, AQI target units, or the calculation method.
 - The baselines are reference points, not complete forecasting solutions.
 - The current one-step-ahead persistence evaluation uses the previous observed value for each held-out point; it should not be interpreted as a fixed-origin multi-step forecast.
 - No live data ingestion, deployment, monitoring, or public-health alerting is included.
